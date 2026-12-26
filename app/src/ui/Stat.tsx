@@ -27,7 +27,7 @@ export interface CalloutProps {
   children?: ReactNode
 }
 
-/** Voltage Yellow callout. At most ONE per page, reserved for the headline number. */
+/** Glacier Blue callout. At most ONE per page, reserved for the headline number. */
 export function Callout({ label, value, children }: CalloutProps) {
   return (
     <div className="ab-callout" role="group" aria-label={label}>

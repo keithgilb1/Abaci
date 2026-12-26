@@ -14,7 +14,7 @@
   --color-smoke: #979db5;
   --color-dusk: #676b89;
   --color-abyss: #042939;
-  --color-voltage-yellow: #ffff00;
+  --color-glacier-blue: #90e0ef;  /* the callout color; replaced Voltage Yellow #ffff00 on 2026-11-27 */
   --color-hyacinth: #788dba;
 
   /* Fonts (Inter substitutes for GT Walsheim Pro / GT America) */
@@ -67,7 +67,7 @@
   --surface-canvas: var(--color-fog-white);
   --surface-card: var(--color-pure-white);
   --surface-nested: var(--color-mist-gray);
-  --surface-pop: var(--color-voltage-yellow);
+  --surface-pop: var(--color-glacier-blue);
 
   /* Text roles (Abaci addition). Smoke on white is 2.7:1 and Electric Blue is 2.9:1, both under the
      WCAG AA 4.5:1 minimum for small text. Small text uses Dusk (5.2:1 on white, 4.6:1 on Fog).

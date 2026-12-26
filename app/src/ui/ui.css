@@ -19,7 +19,7 @@
 
 /* ---------- Hero ---------- */
 .ab-hero { text-align: center; padding: 72px 0 var(--spacing-48); }
-.ab-hero h1 { font-size: clamp(48px, 7vw, 88px); line-height: var(--leading-display); letter-spacing: -0.045em; font-weight: var(--font-weight-bold); margin: 0 auto 20px; max-width: 1000px; color: var(--color-midnight-navy); }
+.ab-hero h1 { text-wrap: balance; font-size: clamp(48px, 7vw, 88px); line-height: var(--leading-display); letter-spacing: -0.045em; font-weight: var(--font-weight-bold); margin: 0 auto 20px; max-width: 1000px; color: var(--color-midnight-navy); }
 .ab-hero p { font-size: var(--text-body); line-height: var(--leading-body); letter-spacing: var(--tracking-body); color: var(--color-dusk); max-width: 720px; margin: 0 auto; }
 .ab-eyebrow, .ab-label { font-size: var(--text-tag); line-height: var(--leading-tag); text-transform: uppercase; letter-spacing: var(--tracking-tag); color: var(--text-label-color); font-weight: var(--font-weight-semibold); }
 .ab-eyebrow { margin-bottom: var(--spacing-16); }
@@ -44,9 +44,9 @@
 .ab-stat-value { font-size: var(--text-heading-sm); line-height: var(--leading-heading-sm); letter-spacing: var(--tracking-heading-sm); font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; margin: 6px 0 4px; }
 .ab-stat-delta { color: var(--color-dusk); font-size: var(--text-caption); }
 
-/* ---------- Voltage callout: one per page ---------- */
+/* ---------- Glacier Blue callout: one per page ---------- */
 .ab-callout { background: var(--surface-pop); color: var(--color-abyss); border-radius: var(--radius-cards); padding: 28px; box-shadow: var(--shadow-xl); min-width: 0; }
-.ab-callout .ab-label { color: var(--color-abyss); opacity: 0.7; }
+.ab-callout .ab-label { color: var(--color-abyss); }
 .ab-callout-value { white-space: nowrap; font-size: clamp(28px, 3.2vw, 48px); line-height: 0.95; letter-spacing: -2.5px; font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; margin: 10px 0; }
 .ab-callout p { margin: 0; font-size: var(--text-body-sm); }
 
@@ -133,3 +133,43 @@
 .ab-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .ab-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
 .ab-chart-empty { color: var(--text-label-color); font-size: var(--text-caption); padding: 32px 0; text-align: center; }
+
+/* ---------- Popout: a card that opens from a button ---------- */
+.ab-popout { z-index: 20; width: 380px; max-width: calc(100vw - 32px); max-height: min(calc(100vh - 120px), var(--radix-popover-content-available-height)); overflow-y: auto; background: var(--surface-card); border-radius: var(--radius-cards); box-shadow: var(--shadow-xl), var(--shadow-md); padding: var(--card-padding); color: var(--color-midnight-navy); }
+.ab-popout:focus-visible { outline: 2px solid var(--color-cornflower-steel); outline-offset: 2px; }
+.ab-popout-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+.ab-popout-head .ab-card-title { margin: 0; }
+.ab-popout-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: var(--spacing-16); }
+
+/* ---------- Policy bar: summary of the current policy + the button that opens it ---------- */
+.ab-policy-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: var(--spacing-24); }
+.ab-policy-bar-summary { color: var(--color-dusk); font-size: var(--text-body-sm); }
+.ab-policy-bar-summary b { color: var(--color-midnight-navy); font-weight: var(--font-weight-semibold); }
+
+/* ---------- Hero second line: a smaller supporting statement under the headline ---------- */
+.ab-hero-second { display: block; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.15; letter-spacing: -0.03em; font-weight: var(--font-weight-semibold); margin-top: 18px; }
+
+/* ---------- Card name: plain chart name above the finding ---------- */
+.ab-card-name { display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.3; font-weight: var(--font-weight-bold); letter-spacing: -0.2px; color: var(--color-midnight-navy); }
+.ab-card-head[data-name] { align-items: center; margin-bottom: 10px; }
+
+/* ---------- Info button: small round "i" that opens an explanation ---------- */
+.ab-info { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--color-cornflower-steel); background: transparent; color: var(--color-cornflower-steel); font: italic 700 12px/1 Georgia, 'Times New Roman', serif; cursor: pointer; padding: 0; display: inline-grid; place-items: center; flex: none; }
+.ab-info:hover { background: var(--color-fog-white); }
+.ab-info:focus-visible { outline: 2px solid var(--color-cornflower-steel); outline-offset: 2px; }
+.ab-info-body { display: grid; gap: 10px; font-size: var(--text-caption); line-height: 1.5; color: var(--color-midnight-navy); }
+.ab-info-body p { margin: 0; }
+
+/* ---------- Disclosure: Methodology-style expanding detail ---------- */
+.ab-disclosure { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.ab-disclosure-chevron { font-size: 10px; margin-left: 4px; }
+.ab-disclosure-panel { text-align: left; width: 100%; max-width: 900px; }
+
+/* ---------- Logo in the top-left corner ---------- */
+.ab-nav-logo { position: absolute; left: 24px; top: 20px; display: flex; }
+.ab-nav-logo img { height: 40px; width: auto; display: block; }
+@media (max-width: 1100px) {
+  .ab-nav-wrap { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .ab-nav-logo { position: static; }
+}
+.ab-hero .ab-disclosure-panel p { font-size: var(--text-caption); line-height: 1.5; max-width: none; }

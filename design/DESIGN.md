@@ -18,7 +18,7 @@ GT Walsheim Pro and GT America are licensed, so **Inter** (400/500/600/700) subs
 | Dusk | #676b89 | Secondary text, supporting sentences, chart labels |
 | Smoke | #979db5 | Uppercase tag text, context series |
 | Hyacinth | #788dba | Comparison series (e.g., Treasury), ghost borders |
-| Voltage Yellow | #ffff00 | At most ONE callout card per page, used for the headline finding. Text on it is Abyss #042939. |
+| Glacier Blue | #90e0ef | At most ONE callout card per page, used for the headline finding. Text on it is Abyss #042939 (10.2:1). Replaced Voltage Yellow on 2026-11-27. |
 
 ## Shape, space, elevation
 - Only two radii: **12px cards**, **9999px pills** (buttons, tags, nav, slider thumbs). Panels/nav can use 24px.
@@ -39,7 +39,7 @@ These are built in `app/src/ui/` and documented in Storybook (`make storybook`).
 - **KPI card:** a white card with a 10px uppercase label (Dusk; see Accessibility adjustments below) and a 32px/600 Navy number. The delta goes underneath in Dusk.
 - **Category tag:** a Fog pill with a 10px uppercase label in Dusk (e.g., GRADE C, 60 MO, DEBT CONSOLIDATION).
 - **Sticky nav pill:** 24px radius on Fog with `--shadow-md`. Links are Navy. The active link is marked with an Electric Blue dot. Tabs: Overview · Pricing · Policy Lab · vs Treasury · Ask Abaci.
-- **Voltage callout:** the single most important number on the page.
+- **Glacier callout:** the single most important number on the page.
 - **Lab controls:** pill-shaped sliders and segmented toggles. The thumb is Navy, the active track is Electric Blue.
 
 ## Accessibility adjustments (2026-11-26)

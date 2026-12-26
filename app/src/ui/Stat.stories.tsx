@@ -16,7 +16,7 @@ export const NoDelta: Story = { args: { delta: undefined } }
 /** Negative numbers use a true minus sign (−), not a hyphen. */
 export const Negative: Story = { args: { label: 'Net return', value: '−1.43%', delta: '−8.00 pts vs today' } }
 
-/** The standard top row: three Stats and one Voltage callout for the headline number. */
+/** The standard top row: three Stats and one Glacier Blue callout for the headline number. */
 export const KpiRow: Story = {
   decorators: [Story => <div style={{ maxWidth: 1200 }}><Story /></div>],
   render: () => (

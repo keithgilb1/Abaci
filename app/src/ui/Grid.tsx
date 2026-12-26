@@ -2,7 +2,7 @@ import type { HTMLAttributes } from 'react'
 
 export interface GridProps extends HTMLAttributes<HTMLDivElement> {
   /** Column layout. Every option collapses to one column under 900px. `sidebar` is 360px plus the rest. */
-  cols?: 1 | 2 | 3 | 4 | 'sidebar'
+  cols?: 1 | 2 | 3 | 4 | 5 |'sidebar'
   /** Space above: `section` is the 48px section gap, `tight` is 24px. */
   spaced?: 'none' | 'tight' | 'section'
 }

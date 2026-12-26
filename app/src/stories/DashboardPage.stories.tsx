@@ -63,7 +63,7 @@ const meta = {
 export default meta
 
 /**
- * A page put together from the library, on real figures: nav pill, one poster headline, a KPI row with ONE Voltage
+ * A page put together from the library, on real figures: nav pill, one poster headline, a KPI row with ONE Glacier Blue
  * callout, then chart cards whose titles state the finding. This is how the Overview and vs Treasury screens are built.
  */
 export const Overview: StoryObj<typeof meta> = {}

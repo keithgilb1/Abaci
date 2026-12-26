@@ -1,9 +1,19 @@
 import { api, useData, type Row } from '../api'
 import { HINT } from '../hint'
 import { BarChart, Callout, ChartFrame, Grid, Hero, LoadState, Stat, type Bar } from '../ui'
-import { PURPOSE, n, num, pct, pts, usd } from '../format'
+import { PURPOSE, n, num, pct, pts, thousands, usd } from '../format'
+import { GradeInfo } from '../grades'
 
 const MIN_STATE_LOANS = 3000
+const STATE: Record<string, string> = {
+  AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'Washington, D.C.',
+  FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana',
+  ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska',
+  NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio',
+  OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas',
+  UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
+}
+const stateName = (code: unknown) => STATE[String(code)] ?? String(code)
 
 async function load() {
   const [portfolio, grade, purpose, state, termAll, termSame, verification] = await Promise.all([
@@ -64,11 +74,12 @@ export default function Overview() {
     <>
       <Hero
         eyebrow="Question 1 · Which loans actually make us money?"
-        title={<>Every grade made money. Grade {String(bestGrade.loan__grade)} made the most.</>}
-        sub={<>On {usd(p.originations)} of mature loans Abaci earned {pct(p.net_annualized_return)} a year after every charge-off, {usd(p.realized_net_profit)} in all. The surprise is underneath: {PURPOSE[String(worstPurpose.loan__purpose)]?.toLowerCase()} loans {n(worstPurpose.excess_return_vs_treasury) < 0 ? 'earned less than a Treasury' : 'barely beat a Treasury'}, verified income flagged risk instead of reducing it, and the 60-month premium is mostly a calendar effect.</>}
+        title={<>Every grade made money.</>}
+        titleSecond={<>Grade {String(bestGrade.loan__grade)} made the most.</>}
+        sub={<>On {usd(p.originations)} of mature loans Abaci earned {pct(p.net_annualized_return)} a year after every charge-off, {usd(p.realized_net_profit)} in all. The surprise is underneath: {PURPOSE[String(worstPurpose.loan__purpose)]?.toLowerCase()} loans {n(worstPurpose.excess_return_vs_treasury) < 0 ? 'earned less than a Treasury' : 'barely beat a Treasury'}, verified income flagged risk instead of reducing it, and the 60-month premium is mostly a calendar effect. just adding this to see how it works.</>}
       />
       <Grid cols={4}>
-        <Stat label="Mature loans" value={num(p.loans_issued)} delta={`${usd(p.originations)} funded, 2007–2016`} />
+        <Stat label="Mature loans" value={thousands(p.loans_issued)} delta={`${usd(p.originations)} funded, 2007–2016`} />
         <Stat label="Net annualized return" value={pct(p.net_annualized_return, 2)} delta={`after ${pct(p.net_charge_off_rate)} net charge-offs`} />
         <Stat label="Charge-off rate" value={pct(p.charge_off_rate)} delta="of resolved loans" />
         <Callout label="Realized net profit" value={usd(p.realized_net_profit, 0)}>Cash back minus cash out, on loans whose full term has ended.</Callout>
@@ -76,6 +87,7 @@ export default function Overview() {
 
       <Grid cols={2} spaced="section">
         <ChartFrame
+          name={<>Return by loan grade <GradeInfo /></>}
           tags={['Mature vintages', 'Net of losses']}
           title={`Grade ${bestGrade.loan__grade} earned ${pct(bestGrade.net_annualized_return)}, the best of any grade`}
           sub={<>Net annualized return by grade. The line is the matched Treasury, {pct(tsy)}.</>}
@@ -90,6 +102,7 @@ export default function Overview() {
         </ChartFrame>
 
         <ChartFrame
+          name="Return above Treasuries by loan purpose"
           tags={['Mature vintages', 'Excess over Treasury']}
           title={n(worstPurpose.excess_return_vs_treasury) < 0
             ? `${PURPOSE[String(worstPurpose.loan__purpose)]} loans earned less than a Treasury`
@@ -107,6 +120,7 @@ export default function Overview() {
 
       <Grid cols={2} spaced="section">
         <ChartFrame
+          name="Return by loan length"
           tags={['Same vintages', 'Mix effect']}
           title={`The 60-month premium shrinks from ${pts(gapAll)} to ${pts(gapSame)} on the same years`}
           sub="Mature 60-month loans only exist for 2010–2014, Abaci's best years. Compare like with like and most of the gap is the calendar, not the term."
@@ -117,6 +131,7 @@ export default function Overview() {
         </ChartFrame>
 
         <ChartFrame
+          name="Losses by income check"
           tags={['Mature vintages', 'Counter-intuitive']}
           title={`Verified-income loans lost the most: ${pct(ver[ver.length - 1].net_charge_off_rate)} of dollars`}
           sub="Net charge-off rate by income verification. Verification was triggered on riskier applications, so it marks risk rather than reducing it."
@@ -131,9 +146,10 @@ export default function Overview() {
 
       <Grid spaced="section">
         <ChartFrame
+          name="Best and worst states"
           tags={[`States with ${num(MIN_STATE_LOANS)}+ mature loans`]}
-          title={`${stateRows[0]?.loan__state} returned ${pct(stateRows[0]?.net_annualized_return)}; ${stateRows[stateRows.length - 1]?.loan__state} returned ${pct(stateRows[stateRows.length - 1]?.net_annualized_return)}`}
-          sub="The five best and five worst states by net annualized return. Same products, same pricing grid: the spread is local credit performance."
+          title={`Loans in ${stateName(stateRows[0]?.loan__state)} earned ${pct(stateRows[0]?.net_annualized_return)} a year. In ${stateName(stateRows[stateRows.length - 1]?.loan__state)}, ${pct(stateRows[stateRows.length - 1]?.net_annualized_return)}.`}
+          sub="The five states where loans earned the most after losses, and the five where they earned the least. Every state was offered the same loans at the same prices, so the gap comes down to how well local borrowers paid them back."
           table={{ rows: states, cols: [
             { key: 'loan__state', label: 'State' }, { key: 'loans_issued', label: 'Loans', fmt: num, num: true },
             { key: 'charge_off_rate', label: 'Charged off', fmt: v => pct(v), num: true }, { key: 'net_annualized_return', label: 'Return', fmt: v => pct(v, 2), num: true },
