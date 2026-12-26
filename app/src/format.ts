@@ -3,6 +3,7 @@ const ok = (v: unknown): v is number => typeof v === 'number' && isFinite(v)
 export const pct = (v: unknown, d = 1) => (ok(v) ? `${v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(d)}%` : '–')
 export const pts = (v: unknown, d = 1) => (ok(v) ? `${v >= 0 ? '+' : '−'}${Math.abs(v * 100).toFixed(d)} pts` : '–')
 export const num = (v: unknown) => (ok(v) ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : '–')
+export const thousands = (v: unknown) => (ok(v) ? `${Math.round(v / 1000).toLocaleString('en-US')}K` : '–')
 export const compact = (v: unknown) => (ok(v) ? Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(v) : '–')
 export function usd(v: unknown, d = 1): string {
   if (!ok(v)) return '–'
